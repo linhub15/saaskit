@@ -1,0 +1,10 @@
+{
+  "workspace": ["./api", "./vite"],
+  "tasks": {
+    "api": "deno task --cwd ./api dev",
+    "vite": "deno task --cwd ./vite dev"
+  },
+  "imports": {
+    "@hono/hono": "jsr:@hono/hono@^4.5.8"
+  }
+}
