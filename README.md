@@ -5,15 +5,16 @@
 
 ### Backend
 
-- Hono
-- Auth.js
-- Drizzle
-- SQLite
-
+- Server - Hono
+- Auth - Deno KV
 
 ### Frontend
 
-- Fresh
 - Vite
 - Tailwind
 - Components
+
+
+### Ideas
+- find a way to get strongly typed environment variables
+- signon redirect with `success_url`
