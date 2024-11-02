@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { Login } from "./Login.tsx";
+import "./app.css";
 
 function App() {
   return (
     <div>
-      Saaskit
+      <h1 className="text-xl">Saaskit</h1>
       <Login />
     </div>
   );
