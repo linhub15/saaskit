@@ -10,8 +10,10 @@
   "scripts": {
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:migrate:production": "SAASKIT_DB_ENV=.env.production drizzle-kit migrate",
+    "db:reset": "node scripts/reset.ts",
     "db:studio": "drizzle-kit studio",
-    "lint": "oxlint src drizzle.config.ts",
+    "lint": "oxlint src scripts drizzle.config.ts",
     "test": "node --test",
     "typecheck": "tsc --noEmit"
   },

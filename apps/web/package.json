@@ -7,10 +7,12 @@
   },
   "scripts": {
     "build": "vite build",
+    "build:production": "CLOUDFLARE_ENV=production vite build && rm -f dist/server/.dev.vars",
     "build-storybook": "storybook build",
     "cf:types": "wrangler types worker-configuration.d.ts --include-runtime=false",
     "dev": "vite dev --port 3000",
     "lint": "oxlint .",
+    "secrets:production": "wrangler secret bulk .dev.vars.production --env production --config wrangler.jsonc",
     "storybook": "storybook dev -p 6006",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit"

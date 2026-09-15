@@ -4,11 +4,14 @@ dist
 dist-ssr
 storybook-static
 *.local
-.env
+.dev.vars*
+.env*
+!.env.example
 .nitro
 .tanstack
 .turbo
 .wrangler
+packages/db/.local
 .output
 .vinxi
 __unconfig*
