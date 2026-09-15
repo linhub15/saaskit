@@ -1,0 +1,52 @@
+{
+  "name": "@saaskit/web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "build": "vite build",
+    "build-storybook": "storybook build",
+    "dev": "vite dev --port 3000",
+    "lint": "oxlint .",
+    "storybook": "storybook dev -p 6006",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@posthog/react": "1.10.3",
+    "@tanstack/react-form": "1.33.2",
+    "@tanstack/react-router": "1.170.18",
+    "@tanstack/react-start": "1.168.34",
+    "better-auth": "1.6.25",
+    "drizzle-orm": "0.45.2",
+    "lucide-react": "1.28.0",
+    "pg": "8.22.0",
+    "posthog-js": "1.409.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@rolldown/plugin-babel": "0.2.3",
+    "@storybook/react-vite": "10.5.5",
+    "@tailwindcss/typography": "0.5.20",
+    "@tailwindcss/vite": "4.3.3",
+    "@tanstack/devtools-vite": "0.8.3",
+    "@tanstack/react-devtools": "0.10.9",
+    "@tanstack/react-router-devtools": "1.167.0",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "26.1.2",
+    "@types/pg": "8.20.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.5",
+    "babel-plugin-react-compiler": "1.0.0",
+    "jsdom": "30.0.1",
+    "storybook": "10.5.5",
+    "tailwindcss": "4.3.3",
+    "vite": "8.2.0",
+    "vitest": "4.1.10"
+  }
+}
