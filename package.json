@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
+    "cf:types": "pnpm --filter @saaskit/web cf:types",
     "check": "oxfmt --check . && turbo lint typecheck test build",
     "db:down": "docker compose down",
     "db:generate": "pnpm --filter @saaskit/db db:generate",

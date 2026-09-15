@@ -1,0 +1,30 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "saaskit-web-local",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2026-09-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "secrets": { "required": ["APP_URL", "BETTER_AUTH_SECRET"] },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000-0000-0000-0000-000000000001",
+      "localConnectionString": "postgresql://username:password@localhost:5432/saaskit",
+    },
+  ],
+  "observability": { "enabled": true },
+  "env": {
+    "production": {
+      "name": "saaskit-web",
+      "workers_dev": true,
+      "secrets": { "required": ["APP_URL", "BETTER_AUTH_SECRET"] },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "REPLACE_WITH_PRODUCTION_HYPERDRIVE_ID",
+        },
+      ],
+      "observability": { "enabled": true },
+    },
+  },
+}

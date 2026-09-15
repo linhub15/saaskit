@@ -1,14 +1,21 @@
 import "@tanstack/react-start/server-only";
 import { createAuth } from "@saaskit/auth";
-import { createDatabase } from "@saaskit/db";
+import { createDatabaseFromClient } from "@saaskit/db";
+import { env } from "cloudflare:workers";
+import { Client } from "pg";
 
-const databaseUrl = process.env.DATABASE_URL;
-const authSecret = process.env.BETTER_AUTH_SECRET;
+const bindings = env as Env;
 
-if (!databaseUrl) throw new Error("DATABASE_URL is required");
-if (!authSecret) throw new Error("BETTER_AUTH_SECRET is required");
-
-export const auth = createAuth(createDatabase(databaseUrl), {
-  baseUrl: process.env.BETTER_AUTH_URL,
-  secret: authSecret,
-});
+export async function handleAuthRequest(request: Request) {
+  const client = new Client({ connectionString: bindings.HYPERDRIVE.connectionString });
+  await client.connect();
+  try {
+    const auth = createAuth(createDatabaseFromClient(client), {
+      baseUrl: bindings.APP_URL,
+      secret: bindings.BETTER_AUTH_SECRET,
+    });
+    return await auth.handler(request);
+  } finally {
+    await client.end();
+  }
+}

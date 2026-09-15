@@ -17,4 +17,4 @@ export function createDatabaseFromClient(client: Client) {
   return drizzle(client, { schema });
 }
 
-export type Database = ReturnType<typeof createDatabase>;
+export type Database = ReturnType<typeof createDatabaseFromClient>;
