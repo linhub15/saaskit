@@ -1,0 +1,22 @@
+{
+  "name": "@saaskit/auth",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts"
+  },
+  "scripts": {
+    "lint": "oxlint src",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@saaskit/db": "workspace:*",
+    "better-auth": "1.6.25"
+  },
+  "devDependencies": {
+    "oxlint": "1.76.0",
+    "typescript": "7.0.2"
+  }
+}

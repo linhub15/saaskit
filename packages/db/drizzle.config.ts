@@ -10,8 +10,8 @@ if (!databaseUrl) {
 }
 
 export default defineConfig({
-  out: "./drizzle",
-  schema: ["./apps/web/src/db/schema.ts", "./apps/web/src/db/auth_schema.ts"],
+  out: "./migrations",
+  schema: ["./src/schema.ts", "./src/auth_schema.ts"],
   dialect: "postgresql",
   dbCredentials: {
     url: databaseUrl,

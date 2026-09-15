@@ -1,3 +1,3 @@
-import { createAuthClient } from "better-auth/react";
+import { createAuthClient } from "@saaskit/auth/client";
 
 export const authClient = createAuthClient();
