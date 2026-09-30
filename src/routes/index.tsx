@@ -24,8 +24,8 @@ function App() {
           Start simple, ship quickly.
         </h1>
         <p className="mb-8 max-w-2xl text-base text-[var(--sea-ink-soft)] sm:text-lg">
-          This base starter intentionally keeps things light: two routes, clean structure, and the
-          essentials you need to build from scratch.
+          This base starter intentionally keeps things light: a few focused routes, clean structure,
+          and the essentials you need to build from scratch.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link

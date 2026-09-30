@@ -1,5 +1,6 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { HeadContent, Link, ScriptOnce, Scripts, createRootRoute } from "@tanstack/react-router";
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import type { ReactNode } from "react";
 
@@ -92,13 +93,17 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   );
 }
 
-function RootErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function RootErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <main className="page-wrap px-4 py-16">
       <section className="island-shell rounded-2xl p-8" role="alert">
         <p className="island-kicker mb-2">Unexpected error</p>
         <h1 className="display-title mb-3 text-4xl font-bold">Something went wrong.</h1>
-        {import.meta.env.DEV ? <pre className="overflow-auto text-sm">{error.message}</pre> : null}
+        {import.meta.env.DEV ? (
+          <pre className="overflow-auto text-sm">
+            {error instanceof Error ? error.message : String(error)}
+          </pre>
+        ) : null}
         <button
           type="button"
           onClick={reset}

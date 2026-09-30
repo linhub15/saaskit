@@ -5,7 +5,7 @@ A modern SaaS starter built with TanStack Start, React 19, Tailwind CSS 4, Bette
 ## Requirements
 
 - Node.js 22.12 or newer
-- pnpm 11.12
+- pnpm 12.8.1
 - Docker
 
 ## Local setup
