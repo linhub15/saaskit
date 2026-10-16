@@ -1,5 +1,5 @@
 import { type Context, Hono } from "@hono/hono";
-import { handleCallback, signIn, signOut } from "./kv_oauth.ts";
+import { getSessionId, handleCallback, signIn, signOut } from "./kv_oauth.ts";
 
 export const authRoutes = new Hono();
 
@@ -15,4 +15,9 @@ authRoutes.get("signin", async (c: Context) => {
 
 authRoutes.get("signout", async (c: Context) => {
   return await signOut(c.req.raw);
+});
+
+authRoutes.get("me", async (c: Context) => {
+  const id = await getSessionId(c.req.raw);
+  return Response.json({ id });
 });
