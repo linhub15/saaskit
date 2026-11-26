@@ -5,15 +5,15 @@ A modern SaaS starter built with TanStack Start, React 19, Tailwind CSS 4, Bette
 ## Requirements
 
 - Git
-- pnpm 12.16.1, installed using the [standalone installer](https://pnpm.io/installation#using-a-standalone-script)
+- pnpm 12.23.0, installed using the [standalone installer](https://pnpm.io/installation#using-a-standalone-script)
 
 On macOS or Linux, install pnpm without installing Node.js first:
 
 ```sh
-curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.16.1 sh -
+curl -fsSL https://get.pnpm.io/install.sh | env PNPM_VERSION=12.23.0 sh -
 ```
 
-Restart your terminal after installation. Node.js is managed automatically by pnpm through `devEngines.runtime` in `package.json`. Running `pnpm install` downloads Node.js 26.13.0 and records its version and checksum in `pnpm-lock.yaml`. Project commands such as `pnpm dev`, `pnpm check`, and `pnpm exec node --version` use that managed runtime. No separate Node.js installation or version manager is required.
+Restart your terminal after installation. Node.js is managed automatically by pnpm through `devEngines.runtime` in `package.json`. Running `pnpm install` downloads Node.js 26.13.1 and records its version and checksum in `pnpm-lock.yaml`. Project commands such as `pnpm dev`, `pnpm check`, and `pnpm exec node --version` use that managed runtime. No separate Node.js installation or version manager is required.
 
 The app also needs a PostgreSQL database. Use a hosted or existing database to keep machine requirements to Git and pnpm, or install Docker with Compose to run the bundled local PostgreSQL container.
 
@@ -37,6 +37,7 @@ Use `pnpm db:status` to inspect the PostgreSQL container and `pnpm db:down` to s
 ## Quality checks
 
 - `pnpm check` runs typechecking, linting, formatting checks, tests, and the production build.
+- `pnpm typecheck` runs Oxc's `tsrs` beta compiler. Storybook still uses the stable `typescript` package for component documentation.
 - `pnpm storybook` starts the component workshop.
 - `pnpm build-storybook` verifies the static Storybook build.
 
